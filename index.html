@@ -175,6 +175,7 @@ const CFG={
   addr2:'43-300 Bielsko-Biała',
   mapQ:'Generała Mieczysława Boruty-Spiechowicza 27C, 43-300 Bielsko-Biała, Polska',
   appUrl:'https://cdagents.pro',
+  yanosik:'https://app.yanosik.pl/map/eyJhcHBWaWV3SWQiOjcsImV4dHJhcyI6IntcImxuZ1wiOjE5LjA1OTIyMyxcImxhdFwiOjQ5LjgyOTU1Nn0iLCJ1Y01vZHVsZUlkIjpudWxsLCJ1Y1NoaXBtZW50SWQiOm51bGx9',
   panelLive:false // true, коли запрацює cdagents.pro
 };
 const T={
@@ -221,11 +222,9 @@ document.querySelector('[data-addr2]').textContent=CFG.addr2;
 document.getElementById('map').src='https://maps.google.com/maps?q='+enc+'&z=16&output=embed';
 document.getElementById('gmaps').href='https://www.google.com/maps/dir/?api=1&destination='+enc;
 document.getElementById('amaps').href='https://maps.apple.com/?daddr='+enc;
-/* Yanosik nie publikuje oficjalnego linku nawigacji. Android: geo: (system pokaże wybór aplikacji, w tym Yanosik);
-   iPhone: kopiujemy adres i otwieramy Yanosika w App Store. */
+/* Yanosik: посилання на точку майстерні (49.829556, 19.059223) — відкриває застосунок або сайт Yanosika */
 const y=document.getElementById('yano');
-y.href=isAnd?'geo:0,0?q='+enc:'https://apps.apple.com/pl/app/yanosik/id424002753';
-y.addEventListener('click',()=>{try{navigator.clipboard.writeText(full)}catch(e){}});
+y.href=CFG.yanosik;
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ==== panel klienta (demo – w wersji produkcyjnej łączy się z cdagents.pro) ==== */
